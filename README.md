@@ -25,4 +25,4 @@ npm run dev
 
 [Открыть LOCK / LAB на GitHub Pages](https://dazilfait-stack.github.io/adik-/)
 
-Workflow в `.github/workflows/deploy.yml` собирает и публикует приложение после обновления ветки `main`. Параметр `base: './'` в `vite.config.js` задаёт относительные пути к ресурсам.
+Исходный код находится в `main`. GitHub Pages публикует готовую сборку из ветки `gh-pages`. Параметр `base: './'` в `vite.config.js` задаёт относительные пути к ресурсам.
