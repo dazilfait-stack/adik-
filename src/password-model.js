@@ -294,4 +294,3 @@ export function formatDuration(microseconds) {
   const years = durationDecimal(value, yearScale, 2)
   return `${years} лет`
 }
-
