@@ -23,4 +23,6 @@ npm run dev
 
 ## Публикация
 
-Публичный адрес ещё не назначен. Workflow в `.github/workflows/deploy.yml` собирает и публикует приложение на GitHub Pages. После отправки ветки `main` в репозиторий на GitHub выберите **Settings → Pages → Source → GitHub Actions**, затем запустите **Publish to GitHub Pages** на вкладке **Actions**. Адрес появится в настройках Pages после успешной публикации. Параметр `base: './'` в `vite.config.js` задаёт относительные пути к ресурсам.
+[Открыть LOCK / LAB на GitHub Pages](https://dazilfait-stack.github.io/adik-/)
+
+Workflow в `.github/workflows/deploy.yml` собирает и публикует приложение после обновления ветки `main`. Параметр `base: './'` в `vite.config.js` задаёт относительные пути к ресурсам.
