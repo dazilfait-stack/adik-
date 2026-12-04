@@ -2,7 +2,7 @@ import { formatCount, formatDuration, LOCK_ATTEMPTS, LOCK_SECONDS, MAX_LENGTH } 
 
 export default function Analysis({ model, length, alphabet }) {
   const cards = [
-    { id: 'combinations', label: 'Всего комбинаций', value: model && formatCount(model.combinations), note: <>Размер набора<sup>длина</sup></> },
+    { id: 'combinations', label: 'Всего комбинаций', value: model && formatCount(model.combinations), note: <span aria-label="N = A в степени L: N — размер набора, A — размер алфавита, L — длина пароля">N = A<sup>L</sup></span> },
     { id: 'unblocked', label: 'Максимум без блокировки', value: model && formatDuration(model.unblockedTime), note: 'При выбранной скорости' },
     { id: 'blocked', label: 'Максимум с блокировкой', value: model && formatDuration(model.blockedTime), note: `${LOCK_ATTEMPTS} попыток и ${LOCK_SECONDS} секунд паузы` },
   ]
@@ -13,16 +13,19 @@ export default function Analysis({ model, length, alphabet }) {
     <>
       <section className="metrics" aria-label="Оценка полного перебора">
         {cards.map(({ id, label, value, note }) => (
-          <article className="panel metric" key={id}>
+          <article className={`panel metric metric-${id}`} key={id}>
+            <span className="metric-mark" aria-hidden="true" />
             <h2>{label}</h2>
             <strong>{value ?? '—'}</strong>
             <p>{note}</p>
           </article>
         ))}
       </section>
-      <section className="panel chart" aria-labelledby="chart-title">
-        <h2 id="chart-title">Как влияет длина пароля</h2>
-        <p>Число комбинаций по длине. Шкала логарифмическая.</p>
+      <section id="analysis" className="panel chart" aria-labelledby="chart-title">
+        <div className="chart-heading">
+          <h2 id="chart-title">Как влияет длина пароля</h2>
+          <p>Число комбинаций по длине. Шкала логарифмическая.</p>
+        </div>
         {model ? (
           <ul className="chart-list" aria-label="Комбинации по длине">
             {lengths.map((rowLength) => (

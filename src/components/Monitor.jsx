@@ -12,12 +12,16 @@ export default function Monitor({ frame, target, length, lockEnabled }) {
   const percentage = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(progress)
 
   return (
-    <section className="panel monitor" aria-labelledby="monitor-title">
+    <section className={`panel monitor monitor-${phase}`} aria-labelledby="monitor-title">
       <div className="monitor-heading">
         <h2 id="monitor-title">Ход эксперимента</h2>
-        <span className={`status status-${phase}`} role="status">{STATES[phase]}</span>
+        <span className={`status status-${phase}`} role="status">
+          <span className="status-dot" aria-hidden="true" />
+          {STATES[phase]}
+        </span>
       </div>
       <div className="monitor-display">
+        <div className="telemetry-grid" aria-hidden="true" />
         <small>Модельное время</small>
         <strong className="clock">{formatDuration(elapsed)}</strong>
         <div className="slots" aria-hidden="true">
